@@ -5,12 +5,19 @@ using UnityEngine;
 
 public class InventoryPanelController : MonoBehaviour
 {
-    [SerializeField] private UIItemList _containerItemList;
-    [SerializeField] private UIItemList _backpackItemList;
+    [SerializeField] private InventoryArea _containerItemArea;
+    [SerializeField] private InventoryArea _backpackItemArea;
+    [SerializeField] private EquipSlotScript _primaryGunSlot;
+    [SerializeField] private EquipSlotScript _secondaryGunSlot;
+    [SerializeField] private EquipSlotScript _knifeSlot;
+    [SerializeField] private EquipSlotScript _grenadeSlot;
+    [SerializeField] private EquipSlotScript _armorSlot;
+    [SerializeField] private EquipSlotScript _backpackSlot;
     private CanvasGroup _canvasGroup;
 
 
     private InventoryData _playerData;
+    private EquipmentData _equipmentData;
     private InventoryData _containerData;
     private bool _isOpen = false;
 
@@ -35,37 +42,100 @@ public class InventoryPanelController : MonoBehaviour
             {
                 if (ctx._playerData != null)
                 {
-                    List<ItemInstance> list = ctx._playerData._itemList;
-                    if (_backpackItemList != null)
-                        _backpackItemList.UpdateList(list);
+                    InventoryData inventory = ctx._playerData;
 
-                    ctx._playerData.OnChanged += _backpackItemList.UpdateList;
+                    if (_backpackItemArea != null)
+                    {
+                        _backpackItemArea.UpdateArea(inventory);
+                        ctx._playerData.OnChanged += _backpackItemArea.UpdateArea;
+                    }
+
                     _playerData = ctx._playerData;
                 }
                 else
-                    _backpackItemList.UpdateList(null);
+                    if(_backpackItemArea != null)
+                        _backpackItemArea.UpdateArea(null);
 
-                if (ctx._containerData != null)
+                if (ctx._equipmentData != null)
                 {
-                    List<ItemInstance> list = ctx._containerData._itemList;
-                    if (_containerItemList != null)
-                            _containerItemList.UpdateList(list);
+                    InventoryData primaryData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.PrimaryGun);
+                    if (_primaryGunSlot != null)
+                    {
+                        _primaryGunSlot.UpdateView(primaryData);
+                        primaryData.OnChanged += _primaryGunSlot.UpdateView;
+                    }
 
-                    ctx._containerData.OnChanged += _containerItemList.UpdateList;
+                    InventoryData secondaryData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.SecondaryGun);
+                    if (_secondaryGunSlot != null)
+                    {
+                        _secondaryGunSlot.UpdateView(secondaryData);
+                        secondaryData.OnChanged += _secondaryGunSlot.UpdateView;
+                    }
+
+                    InventoryData knifeData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.Knife);
+                    if (_knifeSlot != null)
+                    {
+                        _knifeSlot.UpdateView(knifeData);
+                        knifeData.OnChanged += _knifeSlot.UpdateView;
+                    }
+
+                    InventoryData grenadeData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.Grenade);
+                    if (_grenadeSlot != null)
+                    {
+                        _grenadeSlot.UpdateView(grenadeData);
+                        grenadeData.OnChanged += _grenadeSlot.UpdateView;
+                    }
+
+                    InventoryData armorData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.Armor);
+                    if (_armorSlot != null)
+                    {
+                        _armorSlot.UpdateView(armorData);
+                        armorData.OnChanged += _armorSlot.UpdateView;
+                    }
+
+                    InventoryData backpackData = ctx._equipmentData.GetInventoryForSlot(EquipmentType.Backpack);
+                    if (_backpackSlot != null)
+                    {
+                        _backpackSlot.UpdateView(backpackData);
+                        backpackData.OnChanged += _backpackSlot.UpdateView;
+                    }
+
+                    _equipmentData = ctx._equipmentData;
                 }
                 else
                 {
-                    _containerItemList.UpdateList(null);
+                    if(_primaryGunSlot != null) _primaryGunSlot.UpdateView(null);
+                    if(_secondaryGunSlot != null) _secondaryGunSlot.UpdateView(null);
+                    if (_knifeSlot != null) _knifeSlot.UpdateView(null);
+                    if (_grenadeSlot != null) _grenadeSlot.UpdateView(null);
+                    if (_armorSlot != null) _armorSlot.UpdateView(null);
+                    if (_backpackSlot != null) _backpackSlot.UpdateView(null);
+                }
+
+
+                if (ctx._containerData != null)
+                {
+                    InventoryData container = ctx._containerData;
+                    if (_containerItemArea != null)
+                            _containerItemArea.UpdateArea(container);
+
+                    ctx._containerData.OnChanged += _containerItemArea.UpdateArea;
+                }
+                else
+                {
+                    _containerItemArea.UpdateArea(null);
                 }
             }
-
             SetActive(true);
         }
+
+        CoreScene.Instance._gameStateMachine.ChangeState(GameState.Inventory);
     }
 
     public void CloseInventory()
     {
         SetActive(false);
+        CoreScene.Instance._gameStateMachine.ChangeState(GameState.Gameplay);
     }
 
 
@@ -96,10 +166,10 @@ public class InventoryPanelController : MonoBehaviour
     private void UnSubscribe()
     {
         if (_playerData != null)
-                _playerData.OnChanged -= _backpackItemList.UpdateList;
+                _playerData.OnChanged -= _backpackItemArea.UpdateArea;
 
         if(_containerData != null)
-                _containerData.OnChanged -= _containerItemList.UpdateList;
+                _containerData.OnChanged -= _containerItemArea.UpdateArea;
     }
 
     private void OnDestroy()

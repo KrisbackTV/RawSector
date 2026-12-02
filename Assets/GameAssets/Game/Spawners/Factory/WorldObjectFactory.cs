@@ -33,9 +33,9 @@ public class WorldObjectFactory : IWorldObjectFactory
             GameLog.LogError("Попытка заспавнить пустой ItemData!");
         }
 
-        if (item._itemData.worldPrefab == null)
+        if (item._itemData._worldPrefab == null)
         {
-            GameLog.LogError($"У предмета {item._itemData.itemName} отсутствует worldPrefab!");
+            GameLog.LogError($"У предмета {item._itemData._itemName} отсутствует worldPrefab!");
         }
 
         //GameObject spawnedObject = _resolver.Instantiate(item._itemData.worldPrefab, position, rotation);

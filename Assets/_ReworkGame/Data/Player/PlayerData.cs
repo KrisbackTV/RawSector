@@ -16,9 +16,9 @@ public class PlayerData
         }
 
         _playerRuntimeData = playerStats;
-        _playerInventory = new InventoryData();
+        _playerInventory = new InventoryData(20, "Инвентарь", EquipmentType.Noon);
 
-        //_equipmentData = new EquipmentData(_gameActions);
+        _equipmentData = new EquipmentData();
 
         GameLog.LogInfo("Данные игрока (PlayerData) успешно созданны");
     }

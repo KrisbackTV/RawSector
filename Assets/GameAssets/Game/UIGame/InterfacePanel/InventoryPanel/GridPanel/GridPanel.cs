@@ -7,7 +7,6 @@ public class GridPanel : MonoBehaviour, IPointerDownHandler, IDropItemInWorld
 {
 
     private Background _background;
-    private Container _conteiner;
 
     public int _width = 1;
     public int _height = 1;
@@ -33,7 +32,6 @@ public class GridPanel : MonoBehaviour, IPointerDownHandler, IDropItemInWorld
     {
         
         _background = GetComponentInChildren<Background>();
-        _conteiner = GetComponentInChildren<Container>();
     }
 
     public void RefreshGrid(InventoryData inventoryData)

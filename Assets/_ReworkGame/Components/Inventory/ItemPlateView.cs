@@ -19,7 +19,7 @@ public class ItemPlateView : MonoBehaviour
         if (_itemName != null && item._itemName != null)
             _itemName.text = item._itemName;
 
-        if (_itemCount != null && item._count > 0)
-            _itemCount.text = $"x{item._count}";
+        if (_itemCount != null && item._amount > 0)
+            _itemCount.text = $"x{item._amount}";
     }
 }

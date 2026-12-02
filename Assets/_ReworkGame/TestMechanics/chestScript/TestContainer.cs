@@ -2,27 +2,27 @@ using UnityEngine;
 
 public class TestContainer : MonoBehaviour, IInteractable
 {
-    public AssetsLibrarySO assetsLibrarySO;
+    public AssetsLibrarySO _assetsLibrarySO;
     
     
-    public InventoryData containerData;
+    public InventoryData _containerData;
 
 
     private void Start()
     {
-        containerData = new InventoryData();
+        _containerData = new InventoryData(10, "Контейнер", EquipmentType.Noon);
 
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < 29; i++)
         {
-            ItemInstance item = new ItemInstance(assetsLibrarySO.testItemData);
-            containerData.TryAddItem(item);
+            ItemInstance item = new ItemInstance(_assetsLibrarySO.testItemData);
+            _containerData.TryAddItem(item);
         }
     }
 
 
     public void Interact(GameObject interactor)
     {
-        EventBus.OpenContainer(containerData);
+        EventBus.OpenContainer(_containerData);
     }
 
     public string GetInteractText()

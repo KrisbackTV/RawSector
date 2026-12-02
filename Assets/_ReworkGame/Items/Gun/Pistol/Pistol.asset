@@ -12,18 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e5438ebcf542ba42b0dc0da51ae6673, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: 12
-  itemName: Pistol
-  type: 2
-  width: 3
-  height: 2
-  maxCount: 1
-  IsEquipped: 1
-  equipmentType: 2
+  _id: 352352
+  _itemName: Pistol
+  _type: 2
+  _maxStack: 1
+  _equipmentType: 2
   _itemActionType: 6
-  ItemSprite: {fileID: -1282864485, guid: bddaa2810808fc843abe0d3738883a61, type: 3}
-  worldPrefab: {fileID: 6630085357351509692, guid: 002ea2526701cc5478ff48a1983f6b0e, type: 3}
-  equipmentPrefab: {fileID: 5167005290268115187, guid: f0fd17a9c0e3aca4d89009774196b314, type: 3}
+  _itemSprite: {fileID: 0}
+  _worldPrefab: {fileID: 6630085357351509692, guid: 002ea2526701cc5478ff48a1983f6b0e, type: 3}
+  _equipmentPrefab: {fileID: 5167005290268115187, guid: f0fd17a9c0e3aca4d89009774196b314, type: 3}
   _isWeapon: 1
   _gunStats:
     weaponType: 0

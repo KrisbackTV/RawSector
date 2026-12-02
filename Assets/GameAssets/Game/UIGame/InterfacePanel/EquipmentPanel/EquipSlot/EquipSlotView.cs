@@ -45,7 +45,7 @@ public class EquipSlotView : MonoBehaviour, IPointerDownHandler
 
             if (_slotCount != null)
             {
-                if (itemInstance._count > 1) _slotCount.text = itemInstance._count.ToString();
+                if (itemInstance._amount > 1) _slotCount.text = itemInstance._amount.ToString();
             }
         }
         else

@@ -1,6 +1,6 @@
-
-using System.Collections.Generic;
+using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class PlayerSpawner
 {
@@ -9,7 +9,7 @@ public class PlayerSpawner
 
     //Кэш
     private PlayerData _playerData;
-    private GameObject _currentPlayer;
+    [NonSerialized] public GameObject _currentPlayer;
 
     public PlayerSpawner(GameObject playerPrefab, InputService inputService, PlayerData playerData)
     {

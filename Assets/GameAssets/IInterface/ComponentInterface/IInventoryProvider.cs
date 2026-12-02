@@ -5,5 +5,5 @@ using UnityEngine;
 public interface IInventoryProvider
 {
     InventoryData Inventory { get; }
-    event Action<List<ItemInstance>> OnChanged;
+    event Action<InventoryData> OnChanged;
 }

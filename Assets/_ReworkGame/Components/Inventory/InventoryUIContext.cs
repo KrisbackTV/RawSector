@@ -5,14 +5,13 @@ using UnityEngine;
 public class InventoryUIContext
 {
     public InventoryData _playerData;
+    public EquipmentData _equipmentData;
     public InventoryData _containerData;
 
-    public InventoryUIContext(InventoryData playerData, InventoryData containerData)
+    public InventoryUIContext(InventoryData playerData, EquipmentData equipmentData, InventoryData containerData)
     {
-        if(playerData != null)
-            _playerData = playerData;
-
-        if(containerData != null)
-            _containerData = containerData;
+        _playerData = playerData;
+        _equipmentData = equipmentData;
+        _containerData = containerData;
     }
 }

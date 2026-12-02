@@ -240,6 +240,8 @@ GameObject:
   - component: {fileID: 2046853218498170560}
   - component: {fileID: -1440827207764884239}
   - component: {fileID: -1890558990307436842}
+  - component: {fileID: -4742109923941674225}
+  - component: {fileID: -4725620626884135437}
   - component: {fileID: 6292157469089424829}
   m_Layer: 8
   m_Name: Player
@@ -412,6 +414,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionSystem
   _picUpDistance: 2
+--- !u!114 &-4742109923941674225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2841236634307470476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5f5ddbda8a265479e1b4616f708356, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotSwitcher
+--- !u!114 &-4725620626884135437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2841236634307470476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ca255527535b147abbe10a252234ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemToHandVisualizer
+  _handPoint: {fileID: 8873855333976048133}
 --- !u!143 &6292157469089424829
 CharacterController:
   m_ObjectHideFlags: 0

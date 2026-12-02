@@ -27,6 +27,7 @@ public class InputService : IInputProvider
     {
         inputActions = new GameInput();
 
+
         inputActions.Player.Disable();
         inputActions.Inventory.Disable();
         inputActions.Menu.Disable();
@@ -57,9 +58,13 @@ public class InputService : IInputProvider
 
         inputActions.Inventory.LeftMouse.performed += _ => LeftMouseForInventoryPressed?.Invoke();
         inputActions.Inventory.RightMouse.performed += _ => RightMouseForInventoryPressed?.Invoke();
+        inputActions.Inventory.Close.performed += _ => OnCanceledWindowPressed?.Invoke();
 
 
-        inputActions.Player.Enable();
+        CoreScene.Instance._gameStateMachine.OnStateChanged += SwitchControlMap;
+        OnDropItem += OnDropItemHandler;
+
+        SwitchControlMap(GameState.Menu);
     }
 
     public Vector3 GetMovement 
@@ -73,7 +78,7 @@ public class InputService : IInputProvider
 
     public Vector2 GetLook => inputActions.Player.Look.ReadValue<Vector2>();
 
-    public void SwitchControlMap(GameMachineState mapName)
+    public void SwitchControlMap(GameState mapName)
     {
         inputActions.Player.Disable();
         inputActions.Inventory.Disable();
@@ -84,26 +89,20 @@ public class InputService : IInputProvider
 
         switch (mapName)
         {
-            case GameMachineState.Menu: 
+            case GameState.Menu: 
                 inputActions.Menu.Enable(); 
                 break;
-            case GameMachineState.SaveLoadMenu: 
-                inputActions.Menu.Enable(); 
-                break;
-            case GameMachineState.Gameplay: 
+            case GameState.Gameplay: 
                 inputActions.Player.Enable(); 
                 break;
-            case GameMachineState.Inventory: 
+            case GameState.Inventory: 
                 inputActions.Inventory.Enable(); 
                 break;
-            case GameMachineState.EscMenu: 
+            case GameState.EscMenu: 
                 inputActions.EscMenu.Enable(); 
                 break;
-            case GameMachineState.Dialogue: 
+            case GameState.Dialogue: 
                 inputActions.Dialogue.Enable(); 
-                break;
-            case GameMachineState.Dead: 
-                inputActions.Dead.Enable(); 
                 break;
         }
     }
@@ -111,5 +110,10 @@ public class InputService : IInputProvider
     public void Dispose()
     {
         inputActions?.Dispose();
+    }
+
+    private void OnDropItemHandler()
+    {
+        GameLog.LogDebug($"Нажали кнопку выкидывания предмета");
     }
 }

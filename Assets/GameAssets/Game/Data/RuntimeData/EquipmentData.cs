@@ -3,84 +3,46 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 
-public class EquipmentData : IItemSource, IEquipmentDataProvider
+public class EquipmentData : IEquipmentDataProvider
 {
-    private ItemInstance _primaryGun;
-    private ItemInstance _secondaryGun;
-    private ItemInstance _knife;
-    private ItemInstance _grenade;
-    private ItemInstance _armor;
-    private ItemInstance _backpack;
+    private InventoryData _primaryGun;
+    private InventoryData _secondaryGun;
+    private InventoryData _knife;
+    private InventoryData _grenade;
+    private InventoryData _armor;
+    private InventoryData _backpack;
 
     public EquipmentType ActiveSlot { get; private set; } = EquipmentType.PrimaryGun;
     public event Action<ItemInstance> OnActiveItemChanged;
+
     public EquipmentData()
     {
-        //_inventoryActions = inventoryActions;
-        //if (_inventoryActions != null)
-        //{
-        //    _inventoryActions.OnGetItemForEquipSlot += GetItemForEquipSlot;
-        //}
+        _primaryGun = new InventoryData(1, "PrimaryGunSlot", EquipmentType.PrimaryGun);
+        _secondaryGun = new InventoryData(1, "SecondaryGunSlot", EquipmentType.SecondaryGun);
+        _knife = new InventoryData(1, "KnifeSlot", EquipmentType.Knife);
+        _grenade = new InventoryData(1, "GrenadeSlot", EquipmentType.Grenade);
+        _armor = new InventoryData(1, "ArmorSlot", EquipmentType.Armor);
+        _backpack = new InventoryData(1, "BackpackSlot", EquipmentType.Backpack);
+
+        _primaryGun.OnChanged += (inv) => HandleSlotChanged(EquipmentType.PrimaryGun);
+        _secondaryGun.OnChanged += (inv) => HandleSlotChanged(EquipmentType.SecondaryGun);
+        _knife.OnChanged += (inv) => HandleSlotChanged(EquipmentType.Knife);
+        _grenade.OnChanged += (inv) => HandleSlotChanged(EquipmentType.Grenade);
     }
 
-    public void ChangeActiveSlot(EquipmentType newSlot)
+    private void HandleSlotChanged(EquipmentType changedSlot)
     {
-        if (ActiveSlot == newSlot) return;
-        ActiveSlot = newSlot;
-
-        OnActiveItemChanged?.Invoke(ActiveHandItem);
-    }
-
-
-    public ItemInstance ActiveHandItem
-    {
-        get
+        // Если изменился слот, который сейчас в руках — сообщаем визуалу
+        if (ActiveSlot == changedSlot)
         {
-            if (ActiveSlot == EquipmentType.PrimaryGun ||
-                ActiveSlot == EquipmentType.SecondaryGun ||
-                ActiveSlot == EquipmentType.Knife ||
-                ActiveSlot == EquipmentType.Grenade)
-            {
-                return GetItemToSlot(ActiveSlot);
-            }
-            
-            return null;
+            OnActiveItemChanged?.Invoke(ActiveHandItem);
         }
     }
 
 
-    public void Sourse(DragContextItem dragContextItem, Action<bool> callback)
+    public InventoryData GetInventoryForSlot(EquipmentType type)
     {
-        //_inventoryActions.InvokeOnDropItemToEquipmentSlot(this, dragContextItem._itemInstance);
-        callback?.Invoke(true);
-    }
-
-    public void Receive(DragContextItem dragContextItem, Action<bool> callback)
-    {
-        //_inventoryActions.InvokeOnDropItemToEquipmentSlot(this, dragContextItem._itemInstance);
-        callback?.Invoke(true);
-    }
-
-    public void Remove(ItemInstance item, Action<bool> callback)
-    {
-        if (item == null || item._itemData == null)
-        {
-            callback?.Invoke(false);
-            return;
-        }
-
-        //_inventoryActions.InvokeOnRemoveItemToEquipmentSlot(this, item._itemData.equipmentType);
-        callback?.Invoke(true);
-    }
-
-    public void GetItemForEquipSlot(EquipmentType type, Action<ItemInstance> callback)
-    {
-        callback?.Invoke(GetItemToSlot(type));
-    }
-
-    public ItemInstance GetItemToSlot(EquipmentType slotType)
-    {
-        return slotType switch
+        return type switch
         {
             EquipmentType.PrimaryGun => _primaryGun,
             EquipmentType.SecondaryGun => _secondaryGun,
@@ -88,42 +50,34 @@ public class EquipmentData : IItemSource, IEquipmentDataProvider
             EquipmentType.Grenade => _grenade,
             EquipmentType.Armor => _armor,
             EquipmentType.Backpack => _backpack,
-            _ => _primaryGun
+            _ => null
         };
     }
 
-
-    //Для взаимодействия с данными
-    public void SetItem(EquipmentType type, ItemInstance item)
+    public ItemInstance ActiveHandItem
     {
-        switch (type)
+        get
         {
-            case EquipmentType.PrimaryGun:
-                _primaryGun = item;
-                break;
-            case EquipmentType.SecondaryGun:
-                _secondaryGun = item;
-                break;
-            case EquipmentType.Knife:
-                _knife = item;
-                break;
-            case EquipmentType.Grenade:
-                _grenade = item;
-                break;
-            case EquipmentType.Armor:
-                _armor = item;
-                break;
-            case EquipmentType.Backpack:
-                _backpack = item;
-                break;
-        }
-
-        //_inventoryActions.InvokeOnUpdateToEquipmentSlot(type, item);
-
-        if (type == ActiveSlot)
-        {
-            OnActiveItemChanged?.Invoke(ActiveHandItem);
+            // Если выбран слот рук (1, 2, 3, 4)
+            if (ActiveSlot == EquipmentType.PrimaryGun ||
+                ActiveSlot == EquipmentType.SecondaryGun ||
+                ActiveSlot == EquipmentType.Knife ||
+                ActiveSlot == EquipmentType.Grenade)
+            {
+                var inventory = GetInventoryForSlot(ActiveSlot);
+                // Возвращаем предмет из слота (если он там есть)
+                if (inventory != null && inventory._itemList.Count > 0)
+                    return inventory._itemList[0];
+            }
+            return null;
         }
     }
 
+    public void ChangeActiveSlot(EquipmentType newSlot)
+    {
+        GameLog.LogDebug($"Активный слот: {newSlot}");
+        ActiveSlot = newSlot;
+
+        OnActiveItemChanged?.Invoke(ActiveHandItem);
+    }
 }

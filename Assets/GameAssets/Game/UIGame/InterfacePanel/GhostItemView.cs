@@ -31,10 +31,6 @@ public class GhostItemView : MonoBehaviour
         _canvasGroup.alpha = 1;
         transform.localScale = Vector3.one;
 
-        int sizeX = itemInstance._width * _assetsLibrarySO.cellSize;
-        int sizeY = itemInstance._height * _assetsLibrarySO.cellSize;
-        _rectTransform.sizeDelta = new Vector2(sizeX, sizeY);
-
         _itemImage.sprite = itemInstance._itemSprite;
     }
 

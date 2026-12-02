@@ -35,14 +35,12 @@ public class ItemData : ScriptableObject
 {
 
     [Header("Данные о предмете")]
-    public int id = 0;
-    public string itemName = "Новый предмет";
-    public ItemType type = ItemType.Item;
-    public int width = 0, height = 0;
-    public int maxCount = 0;
+    public int _id = 0;
+    public string _itemName = "Новый предмет";
+    public ItemType _type = ItemType.Item;
+    public int _maxStack = 0;
 
-    public bool IsEquipped = false;
-    public EquipmentType equipmentType = EquipmentType.Noon;
+    public EquipmentType _equipmentType = EquipmentType.Noon;
 
 
     [Header("Доступные действия")]
@@ -51,9 +49,9 @@ public class ItemData : ScriptableObject
 
 
     [Header("Данные для визуала")]
-    public Sprite ItemSprite;
-    public GameObject worldPrefab;
-    public GameObject equipmentPrefab;
+    public Sprite _itemSprite;
+    public GameObject _worldPrefab;
+    public GameObject _equipmentPrefab;
 
 
     [Header("Параметры Оружия (Заполнять только если тип Gun)")]
