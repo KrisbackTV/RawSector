@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e44df6874f14749a1551d8361ff147, type: 3}
+  m_Name: AssetsLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::AssetsLibrarySO
+  _testSceneForGame: 1
+  testItemData: {fileID: 11400000, guid: e385178f9b8a6ed43bbd1fab24f651e0, type: 2}
+  playerPrefab: {fileID: 2841236634307470476, guid: d848d9efb93096d4c8e333476f8c9881, type: 3}
+  _playerConfig: {fileID: 11400000, guid: b17c990822ca3134087aab12c7235b97, type: 2}
+  UIInteractMenuPrefab: {fileID: 473435382078789776, guid: 58d0c32fd2ad29145b5b7f8ef40c449e, type: 3}
+  UIInteractMenuButtonPrefab: {fileID: 8427259782357357777, guid: b7c237755eb119a49ad20d48d9fd4336, type: 3}
+  _sensivity: 4

@@ -9,7 +9,6 @@ public class UIItemList : MonoBehaviour
     [SerializeField] private GameObject _platePrefab;
     [SerializeField] private ClickHandler _ClickArea;
     [SerializeField] private Transform _childObject;
-    [SerializeField] private SetActiveComponent _textEmpty;
 
 
     public void UpdateList(InventoryData inventory)
@@ -21,8 +20,6 @@ public class UIItemList : MonoBehaviour
             {
                 Transform child = _childObject.GetChild(i);
                 Destroy(child.gameObject);
-
-                _textEmpty.SetActive(true);
             }
         }
 
@@ -40,7 +37,7 @@ public class UIItemList : MonoBehaviour
         var list = inventory._itemList;
         if (list == null || list.Count == 0)
         {
-            _textEmpty.SetActive(true);
+
         }
         else
         {
@@ -54,8 +51,6 @@ public class UIItemList : MonoBehaviour
                     itemPlateScript.UpdateView(_currentInventory, item);
                 }
             }
-
-            _textEmpty.SetActive(false);
         }
     }
 }

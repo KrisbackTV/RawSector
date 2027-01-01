@@ -32,10 +32,10 @@ public class UnitJump : MonoBehaviour, IEntityModule
 
         _motorProvider = enemyContext.MotorProvider;
 
-        //if (enemyContext.StaminaSystem != null)
-        //{
-        //    _stamineSystem = enemyContext.StaminaSystem;
-        //}
+        if (enemyContext.StaminaSystem != null)
+        {
+            _stamineSystem = enemyContext.StaminaSystem;
+        }
 
 
         Subscribe();
@@ -56,9 +56,6 @@ public class UnitJump : MonoBehaviour, IEntityModule
     {
         if (_motorProvider == null || _unitFacts.IsLocked || !_unitFacts._isGrounded || _unitFacts._isProneToggled)
             return false;
-
-        //if(_enemyStateStatsProvider.EnemyState == EnemyState.Prone)
-        //    return false;
 
         if (_stamineSystem != null)
         {

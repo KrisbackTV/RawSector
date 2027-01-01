@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 531604129063873657}
   - component: {fileID: 2437228272923975072}
   - component: {fileID: 457062301390545770}
+  - component: {fileID: 8200116398127868081}
   - component: {fileID: 1493637033111903696}
   m_Layer: 5
   m_Name: ItemPlate
@@ -155,6 +156,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8200116398127868081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2310630350792883389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!114 &1493637033111903696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,8 +221,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -33.382324, y: -0.000061035}
-  m_SizeDelta: {x: 66.762695, y: 75}
+  m_AnchoredPosition: {x: -33.382324, y: 0}
+  m_SizeDelta: {x: 66.7627, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1486867936002240899
 CanvasRenderer:
@@ -302,7 +318,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 5.8447266, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -342,8 +358,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 7.4409, y: 0}
-  m_SizeDelta: {x: 215.6183, y: 75}
+  m_AnchoredPosition: {x: 4.1182, y: 0}
+  m_SizeDelta: {x: 208.24, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1238569998632349739
 CanvasRenderer:
@@ -439,7 +455,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 8.69722, y: 0, z: 9.03186, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -456,6 +472,7 @@ GameObject:
   - component: {fileID: 4141141183427755457}
   - component: {fileID: 3100713980941626251}
   - component: {fileID: 274775165628488320}
+  - component: {fileID: 6198819223062992032}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -479,8 +496,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 37.5, y: -0.000034332275}
-  m_SizeDelta: {x: 75, y: 75}
+  m_AnchoredPosition: {x: 32.5, y: -0.000034332275}
+  m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3100713980941626251
 CanvasRenderer:
@@ -520,3 +537,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6198819223062992032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7300199017326724160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1

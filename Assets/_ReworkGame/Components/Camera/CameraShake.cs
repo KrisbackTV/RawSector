@@ -2,15 +2,6 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
-    private AssetsLibrarySO _assetsLibrarySO;
-    public void Construct(AssetsLibrarySO assetsLibrarySO)
-    {
-        _assetsLibrarySO = assetsLibrarySO;
-
-        if (_assetsLibrarySO == null) Debug.Log("library == null");
-    }
-
-
     private CharacterController _enemyCharacter;
     private Vector3 _startLocalPos;
 

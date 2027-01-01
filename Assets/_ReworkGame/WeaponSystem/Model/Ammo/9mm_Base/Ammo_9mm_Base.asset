@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e5438ebcf542ba42b0dc0da51ae6673, type: 3}
+  m_Name: Ammo_9mm_Base
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  _id: 9mm_base
+  _itemName: "\u041F\u0430\u0442\u0440\u043E\u043D\u044B 9mm"
+  _weight: 0.1
+  _type: 1
+  _actions: 00000000i
+  _itemSlotSprite: {fileID: 0}
+  _itemInventorySprite: {fileID: 2131947119, guid: 83b1de5fbe4cf214e948ac91ae131e27, type: 3}
+  _worldPrefab: {fileID: 7203973249074550176, guid: 9933c354f8f3a7e4ebff0e4ce1ce1526, type: 3}
+  _equipmentPrefab: {fileID: 0}
+  _modules:
+  - rid: 1180939570438733902
+  - rid: 1180939570438733903
+  references:
+    version: 2
+    RefIds:
+    - rid: 1180939570438733902
+      type: {class: AmmoData, ns: , asm: Assembly-CSharp}
+      data:
+        ammoStats:
+          ammoType: 0
+          ammoCaliber: 0
+          pelletsCount: 1
+          addDamage: 10
+          armorPenetration: 0
+          bleedChance: 0
+    - rid: 1180939570438733903
+      type: {class: StackableData, ns: , asm: Assembly-CSharp}
+      data:
+        maxStack: 60

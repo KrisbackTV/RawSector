@@ -6,9 +6,9 @@ public class PlayerRuntimeData : ISpeedStatsProvider, IJumpStatsProvider, IMovem
     IHeightStatsProvider, IStamineStatsProvider, IHealthStatsProvider
 {
     //Кэш
-    private PlayerConfigSo _playerCfg;
+    private PlayerConfig _playerCfg;
 
-    public PlayerRuntimeData(PlayerConfigSo playerConfig)
+    public PlayerRuntimeData(PlayerConfig playerConfig)
     {
         if (playerConfig == null)
         {
@@ -71,11 +71,20 @@ public class PlayerRuntimeData : ISpeedStatsProvider, IJumpStatsProvider, IMovem
     public float HealthRegenDelay { get => _playerCfg._healthStats._healthRegenDelay; }
     public event Action<float, float> OnHealthChanged;
 
+    public bool isDead => CurrentHealth <= 0f;
+    public event Action OnDead;
+
     public void UpdateHealth(float value)
     {
+        bool wasDead = CurrentHealth <= 0f;
         CurrentHealth = Mathf.Clamp(value, 0f, MaxHealth);
 
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+
+        if (!wasDead && CurrentHealth <= 0f)
+        {
+            OnDead?.Invoke();
+        }
     }
 
 

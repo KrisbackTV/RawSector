@@ -13,7 +13,7 @@ public class ItemWorld : MonoBehaviour, IInteractable
 
     private void Awake()
     {
-        if (_itemInstance == null || _itemInstance._itemData == null)
+        if (_itemInstance == null || _itemInstance.Data == null)
         {
             if (_itemData != null)
             {
@@ -25,7 +25,7 @@ public class ItemWorld : MonoBehaviour, IInteractable
     public void Initialize(ItemInstance itemInstance)
     {
         _itemInstance = itemInstance;
-        _itemData = itemInstance._itemData;
+        _itemData = itemInstance.Data;
     }
 
     public void Interact(GameObject interactor)

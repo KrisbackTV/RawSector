@@ -1,4 +1,3 @@
-using NUnit.Framework.Internal.Execution;
 using UnityEngine;
 
 public class WorldItemFactory : MonoBehaviour
@@ -16,14 +15,14 @@ public class WorldItemFactory : MonoBehaviour
 
     private void SpawnItem(ItemInstance item, Vector3 position)
     {
-        if (item == null || item._itemData._worldPrefab == null)
+        if (item == null || item.Data._worldPrefab == null)
         {
             GameLog.LogError("Фабрика: нет данных предмета или префаба!");
             return;
         }
 
         // Создаем объект в мире
-        GameObject spawnedObj = Instantiate(item._itemData._worldPrefab , position, Quaternion.identity);
+        GameObject spawnedObj = Instantiate(item.Data._worldPrefab , position, Quaternion.identity);
 
         // Передаем данные в компонент предмета
         var worldItem = spawnedObj.GetComponent<ItemWorld>();

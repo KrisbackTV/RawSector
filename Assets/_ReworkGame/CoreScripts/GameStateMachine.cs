@@ -5,9 +5,9 @@ public enum GameState
 {
     Menu,       // Главное меню
     Gameplay,   // Игрок ходит, стреляет, взаимодействует
-    Inventory,  // Открыт инвентарь (WASD заблокированы)
-    EscMenu,      // Пауза
-    Dialogue    // Диалог с NPC
+    UI,  // Открыт инвентарь (WASD заблокированы)
+    Pause,      // Пауза
+    Dead    // Диалог с NPC
 }
 
 public class GameStateMachine

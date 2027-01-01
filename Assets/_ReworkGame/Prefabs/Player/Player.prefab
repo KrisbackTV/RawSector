@@ -76,7 +76,6 @@ GameObject:
   - component: {fileID: 1435043481221844984}
   - component: {fileID: 9041820254437373893}
   - component: {fileID: 6659118534085259504}
-  - component: {fileID: 5881301960667587582}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -203,22 +202,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2296915965736753164}
   m_Enabled: 1
---- !u!114 &5881301960667587582
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2296915965736753164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5c33e07fd84fe94d92ebe7c6c2f87a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
-  _bobSpeed: 8
-  _bobXAmount: 0.015
-  _bobYAmount: 0.04
-  _resetSmoothSpeed: 25
 --- !u!1 &2841236634307470476
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,10 +221,13 @@ GameObject:
   - component: {fileID: 4827282749526479744}
   - component: {fileID: -3463281153556711527}
   - component: {fileID: 2046853218498170560}
+  - component: {fileID: -4110298363795658157}
   - component: {fileID: -1440827207764884239}
   - component: {fileID: -1890558990307436842}
   - component: {fileID: -4742109923941674225}
   - component: {fileID: -4725620626884135437}
+  - component: {fileID: 8973260407582281616}
+  - component: {fileID: 4079419480149665299}
   - component: {fileID: 6292157469089424829}
   m_Layer: 8
   m_Name: Player
@@ -389,6 +375,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09fe436663efce845a8a4dc81b8c3cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SprintSystem
+--- !u!114 &-4110298363795658157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2841236634307470476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b538f75d945f58439d840134c94cfb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  _regenEnabled: 1
 --- !u!114 &-1440827207764884239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,6 +438,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemToHandVisualizer
   _handPoint: {fileID: 8873855333976048133}
+--- !u!114 &8973260407582281616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2841236634307470476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 984344aa6f602c74a80432d3b0bc4e48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hand
+  _handsHolder: {fileID: 3994510839019943132}
+  _swayAmount: 0.03
+  _swaySmooth: 10
+  _maxSway: 0.2
+  _jumpFallMultiplier: 0.01
+--- !u!114 &4079419480149665299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2841236634307470476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f981cb5cb8fb514b8cf46a32b7eb763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitItemActions
 --- !u!143 &6292157469089424829
 CharacterController:
   m_ObjectHideFlags: 0
@@ -563,7 +591,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3994510839019943132}
-  - component: {fileID: 4329280409403060899}
   m_Layer: 0
   m_Name: ArmsHolder
   m_TagString: Untagged
@@ -588,21 +615,6 @@ Transform:
   - {fileID: 2374425094068800947}
   m_Father: {fileID: 358780179219255861}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4329280409403060899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6878034368722206245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b6ebb75ed59cf148ad6e8648101f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HandsSway
-  _swayAmount: 0.05
-  _maxSwayAmount: 0.3
-  _smoothAmount: 5
 --- !u!1 &6884454152775866976
 GameObject:
   m_ObjectHideFlags: 0

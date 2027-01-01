@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e5438ebcf542ba42b0dc0da51ae6673, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  _id: PistolGun
+  _itemName: Pistol
+  _weight: 1
+  _type: 2
+  _actions: 0200000000000000i
+  _itemSlotSprite: {fileID: 0}
+  _itemInventorySprite: {fileID: 0}
+  _worldPrefab: {fileID: 6630085357351509692, guid: 002ea2526701cc5478ff48a1983f6b0e, type: 3}
+  _equipmentPrefab: {fileID: 5167005290268115187, guid: f0fd17a9c0e3aca4d89009774196b314, type: 3}
+  _modules:
+  - rid: 1180939833316212812
+  - rid: 1180939833316212816
+  references:
+    version: 2
+    RefIds:
+    - rid: 1180939833316212812
+      type: {class: WeaponData, ns: , asm: Assembly-CSharp}
+      data:
+        gunStats:
+          weaponType: 0
+          shotType: 0
+          availableModes: 00000000i
+          burstCount: 3
+          _burstDelay: 0.2
+          pelletsCount: 1
+          spreadAngle: 2
+          damage: 20
+          roundsPerMinute: 500
+          range: 3
+          maxAmmo: 15
+          reloadTime: 3
+          accuracy: 0
+          compatibleAmmo: {fileID: 11400000, guid: 19fdc91b62b12d44b94864147d0bafe4, type: 2}
+    - rid: 1180939833316212816
+      type: {class: EquippableData, ns: , asm: Assembly-CSharp}
+      data:
+        _equipmentType: 2

@@ -13,13 +13,13 @@ public class ItemPlateView : MonoBehaviour
     {
         if (item == null) return;
 
-        if(_itemImage != null && item._itemSprite != null)
-            _itemImage.sprite = item._itemSprite;
+        if(_itemImage != null && item._itemSlotSprite != null)
+            _itemImage.sprite = item._itemSlotSprite;
         
         if (_itemName != null && item._itemName != null)
             _itemName.text = item._itemName;
 
-        if (_itemCount != null && item._amount > 0)
-            _itemCount.text = $"x{item._amount}";
+        if (_itemCount != null && item.Amount > 0)
+            _itemCount.text = $"x{item.Amount}";
     }
 }

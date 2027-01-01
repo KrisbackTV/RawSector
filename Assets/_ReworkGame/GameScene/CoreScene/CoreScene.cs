@@ -39,20 +39,17 @@ public class CoreScene : MonoBehaviour
     private async void Start()
     {
 
-        _playerData = new PlayerData(new PlayerRuntimeData(_assetsLibrarySO._playerDataSO));
+        _playerData = new PlayerData(new PlayerRuntimeData(_assetsLibrarySO._playerConfig));
 
         _gameStateMachine = new GameStateMachine();
         _inputService = new InputService();
         _inputService.Initialize();
-        _playerSpawner = new PlayerSpawner(_assetsLibrarySO.playerPrefab, _inputService, _playerData);
         _inventoryService = new InventoryService(_inputService, _playerData._equipmentData, _playerData._playerInventory);
 
         if (_uiManager != null)
-            _uiManager.Initialize();
+            _uiManager.Initialize(_inputService, _gameStateMachine);
 
-
-
-
+        _playerSpawner = new PlayerSpawner(_assetsLibrarySO.playerPrefab, _inputService, _playerData, _uiManager);
 
 
         if (LoadTestScene)

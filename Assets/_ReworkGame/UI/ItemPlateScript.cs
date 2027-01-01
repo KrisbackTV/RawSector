@@ -24,9 +24,9 @@ public class ItemPlateScript : MonoBehaviour, IPointerClickHandler
         _highlightImage.SetActive(false);
 
 
-        if (_itemImage != null && item._itemSprite != null)
+        if (_itemImage != null && item._itemInventorySprite != null)
         {
-            _itemImage.sprite = item._itemSprite;
+            _itemImage.sprite = item._itemInventorySprite;
         }
 
         if (_itemName != null && item._itemName != "")
@@ -34,9 +34,9 @@ public class ItemPlateScript : MonoBehaviour, IPointerClickHandler
             _itemName.text = item._itemName;
         }
 
-        if (_itemCount != null && item._amount > 1)
+        if (_itemCount != null && item.Amount > 1)
         {
-            _itemCount.text = $"x{item._amount.ToString()}";
+            _itemCount.text = $"x{item.Amount.ToString()}";
         }
         else if (_itemCount != null)
         {
@@ -63,9 +63,20 @@ public class ItemPlateScript : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        eventData.Use();
-        EventBus.ItemClicked(_inventoryArea, _currentItem);
-        GameLog.LogDebug($"inventoryarea: {_inventoryArea != null}, currentitem: {_currentItem != null}");
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            eventData.Use();
+            EventBus.ItemClicked(_inventoryArea, _currentItem);
+            GameLog.LogDebug($"inventoryarea: {_inventoryArea != null}, currentitem: {_currentItem != null}");
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            EventBus.OpenInteractMenu(eventData.position, _currentItem, _inventoryArea);
+        }
+        else
+        {
+
+        }
     }
 
     private void Start()

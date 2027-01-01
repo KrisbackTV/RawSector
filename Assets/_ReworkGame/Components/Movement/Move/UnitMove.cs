@@ -53,7 +53,7 @@ public class UnitMove : MonoBehaviour, IEntityModule
 
         if (_unitFacts == null) return;
 
-        _unitFacts.MoveInput = new Vector2(worldMove.x, worldMove.y);
+        _unitFacts.MoveInput = new Vector2(worldMove.x, worldMove.z);
     }
     
     public void SetLocked(bool value) => _isLocked = value;

@@ -1,6 +1,7 @@
+using UnityEditorInternal;
 using UnityEngine;
 
-public class PlayerData
+public class PlayerData : IAmmoProvider
 {
     public InventoryData _playerInventory;
     public EquipmentData _equipmentData;
@@ -23,4 +24,37 @@ public class PlayerData
         GameLog.LogInfo("Данные игрока (PlayerData) успешно созданны");
     }
 
+    public int TryExtractAmmo(string ammoId, int amount)
+    {
+        if (_playerInventory == null || amount <= 0) return 0;
+            
+        int available = _playerInventory.GetItemCount(ammoId);
+        if (available <= 0)
+        {
+            GameLog.LogInfo($"Патронов {ammoId} нет в инвентаре!");
+            return 0;
+        }
+
+        int amountToExtract = Mathf.Min(available, amount);
+        int totalExtracted = 0;
+
+        for (int i = _playerInventory._itemList.Count - 1; i >= 0; i--)
+        {
+            var item = _playerInventory._itemList[i];
+
+            if (item.Data._id == ammoId)
+            {
+                int take = Mathf.Min(item.Amount, amountToExtract - totalExtracted);
+
+                // Твой метод удаления
+                _playerInventory.TryRemoveItem(item, take);
+
+                totalExtracted += take;
+
+                if (totalExtracted >= amountToExtract) break;
+            }
+        }
+
+        return totalExtracted;
+    }
 }
